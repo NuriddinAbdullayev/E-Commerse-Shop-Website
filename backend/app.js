@@ -266,6 +266,15 @@ app.post("/removefromcart", fetchUser, async (req, res) => {
   await Users.findOneAndUpdate({_id: req.user.id}, {cartData: userData.cartData});
 
   res.json({message: "Removed!"})
+});
+
+// Creating endpoint to get cartdata
+app.post("/getcart", fetchUser, async (req, res) => {
+  console.log("GetCart");
+
+  let userData = await Users.findOne({_id: req.user.id});
+
+  res.json(userData.cartData);
 })
 
 
